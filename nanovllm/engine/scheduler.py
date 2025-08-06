@@ -1,6 +1,6 @@
 from collections import deque
 
-from nanovllm.config import Config
+from nanovllm.data_classes import Config
 from nanovllm.engine.sequence import Sequence, SequenceStatus
 from nanovllm.engine.block_manager import BlockManager
 
@@ -20,6 +20,10 @@ class Scheduler:
 
     def add(self, seq: Sequence):
         self.waiting.append(seq)
+
+    @property
+    def is_empty(self):
+        return len(self.waiting) == 0 and len(self.running) == 0
 
     def schedule(self) -> tuple[list[Sequence], bool]:
         # prefill
